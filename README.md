@@ -7,8 +7,8 @@ One heavily commented MicroPython program for the Raspberry Pi Pico (RP2040) tha
 | Path | Content |
 |---|---|
 | `all_in_one_example.py` | The example. A push-button interrupt starts or stops a 1 s virtual timer that calls `main()`, instead of a `while True` loop, so the USB REPL stays usable. Each `main()` call: reads the on-board temperature sensor (on the second core every other call, guarded by a lock), reads a potentiometer and uses it as the PWM duty of the on-board LED, sends a string from UART1 and reads it back on UART0, shows the date and time on the LCD, appends a line to `ADC_log.txt` on the SD card, and prints its own execution time. |
-| `lib/sdcard.py` | SD card over SPI driver from the MicroPython project (not built into the firmware). |
-| `lib/lcd_api.py`, `lib/pico_i2c_lcd.py` | HD44780 character LCD driver over a PCF8574 I2C backpack. Third-party code; its origin and license are not recorded in this repo. |
+| `lib/sdcard.py` | SD card over SPI driver from the MicroPython project (micropython-lib, MIT; not built into the firmware). |
+| `lib/lcd_api.py`, `lib/pico_i2c_lcd.py` | HD44780 character LCD driver over a PCF8574 I2C backpack, from [T-622/RPI-PICO-I2C-LCD](https://github.com/T-622/RPI-PICO-I2C-LCD) (MIT). |
 | `HW_Project/` | Fritzing project (`.fzz`), breadboard and schematic images, and bill of materials. |
 
 ## Hardware
@@ -59,3 +59,7 @@ The LCD shows the current date and time, and each cycle appends a line like `202
 ## Status
 
 Study and portfolio project from 2022, tested by the author on the circuit above at the time. It is not under active development and was not re-tested on current MicroPython firmware.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The files in `lib/` are third-party code under their own MIT licenses: see [lib/THIRD-PARTY-NOTICES.md](lib/THIRD-PARTY-NOTICES.md).
